@@ -17,12 +17,24 @@ sudo cp kyverno /usr/local/bin/
 # Testing Dry-Run 
 
 ~~~
-kubectl kyverno apply ../policy_validate_pod_label.yaml --resource ../../Pods/pod.yaml
+kybectl kyverno apply ../podprioritysimple-cel.yaml --resource ../../Pods/pod.yaml 
+~~~
+
+~~~
+kyverno apply ../podprioritysimple-cel.yaml --resource ../../Pods/pod.yaml 
 ~~~
 
 
 # Testing
 
-* mit einer eigenen Policy checken
-* pass/skip/fail/warn
+- Testdatei(en) schreiben
+  - `kyverno-test.yaml`
+- mit einer eigenen Policy checken
+- pass/skip/fail/warn
+
+
+```bash
+kyverno test . 
+```
+
 

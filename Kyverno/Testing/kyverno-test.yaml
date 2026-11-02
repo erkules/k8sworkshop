@@ -3,7 +3,7 @@ kind: Test
 metadata:
   name: kyverno-test
 policies:
-  - ../policy_validate_pod_label.yaml
+  - ../podprioritysimple-cel.yaml
 resources:
   - ../../Pods/pod.yaml
   - ../../Pods/ping.yaml
