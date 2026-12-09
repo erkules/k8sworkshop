@@ -1,0 +1,33 @@
+# Wir nutzen Pod Deletion Cost (v1.22)
+# Durch eine annotation=> controller.kubernetes.io/pod-deletion-cost [-2147483648, 2147483647]
+# Pod deletion cost v1.22
+# Bestimmen wir einen Pod der terminiert werden soll
+# 1. kubect apply -f pod-deletion-cost-dep.yaml
+# 2. kubectl annotate pod <podname>  controller.kubernetes.io/pod-deletion-cost=-100 --overwrite
+# 3. kubectl scale deploy podtatoe --replicas=9
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: podtatoe
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  replicas: 10
+  minReadySeconds: 4
+  selector:
+    matchLabels:
+      app: podtatoe
+  template:
+    metadata:
+      name: podtatoe
+      labels:
+        app: podtatoe
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: image1
+        image: erkules/nginxhostname:v2
