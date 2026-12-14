@@ -1,0 +1,37 @@
+# Pods können sich aus dem Istio-Mesh einfach raus nehmen
+#     metadata:
+#       labels:
+#         sidecar.istio.io/inject: "false"
+# oder 
+#      annotations:
+#         traffic.sidecar.istio.io/excludeInboundPorts: "8080"
+#         traffic.sidecar.istio.io/excludeOutboundPorts ..
+
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-istio-sidecar-bypass
+spec:
+  evaluation:
+    admission:
+      enabled: true
+    background:
+      enabled: false
+    mode: Kubernetes
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validationActions:
+    - Deny
+  validations:
+    - expression: >-
+        object.metadata.?labels['sidecar.istio.io/inject'].orValue('') != 'false' &&
+        object.metadata.?annotations['traffic.sidecar.istio.io/excludeInboundPorts'].orValue('') == '' &&
+        object.metadata.?annotations['traffic.sidecar.istio.io/excludeOutboundPorts'].orValue('') == ''
+#       #               ?...ist das hier da                                          .sonst nimm ''
+      message: >-
+        Disabling Istio sidecar injection or excluding inbound or outbound ports
+        from Envoy redirection is not allowed.
