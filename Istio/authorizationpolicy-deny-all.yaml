@@ -1,0 +1,9 @@
+# Hatten wir bei den NetworkPolicies
+# Ein Allow für Niemanden -> Deny All
+# Es ist aber kein explizietes DENY das wäre ganz vorne in der Auswertung. 
+# Dann wäre Schicht im Schacht
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: in-mesh-is-ok
+spec: {}

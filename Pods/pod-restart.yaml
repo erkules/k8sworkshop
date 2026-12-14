@@ -1,0 +1,34 @@
+# Yes we can restart pods
+# https://kubernetes.io/blog/2026/01/02/kubernetes-v1-35-restart-all-containers/
+# Oben scheuan!!
+apiVersion: v1
+kind: Pod
+metadata:
+  name: restart
+spec: 
+  restartPolicy:  Always #  ab v1.35  Never/Always/OnFailure
+  containers:
+  - name: meinserver
+    image: erkules/nginxhostname:v1
+    restartPolicy: Always # default anyway
+    restartPolicyRules:
+     ####################   DA KOMMT NOCH WAS HIN
+     ###################    Link zu https://kubernetes.io/docs/concepts/scheduling-eviction/node-declared-features/
+    livenessProbe:
+      exec:
+        command:
+        - cat 
+        - /etc/issue
+      timeoutSeconds: 1
+      initialDelaySeconds: 5
+      failureThreshold: 3
+      periodSeconds: 5
+  - name: showroom
+    image: alpine
+    command:
+    - sh 
+    - -c
+    - "echo hallo && sleep infinity"
+ 
+
+
