@@ -1,12 +1,19 @@
+# Achtung. Rechte auf das konkrete Namespace-Objekt bleiben - obwohl ein Namesapce eine clusterweite Ressource ist erhalten
+# https://github.com/kubernetes/kubernetes/blob/b63bb470f728d1215ebf2aa9c11c91ca3cdcd210/staging/src/k8s.io/apiserver/pkg/endpoints/request/requestinfo.go#L192
+# Vereinfacht:
+# Zugriff auf /api/v1/namespace/meins
+# Hier wird immmer via /namespace augegriffen
+# /api/v1/nodes etc. funktionieren ohne /namespace/ das ist der springende Punkt :/
+# Auch wenn der Namespace clusterscoped ist, sorgt der Zugriff dafür, dass der konkrete Aufruf im Namespace-Scope interpretiert wird
+# Danke Aleksej für die Frage
 kind: RoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: kubernetescamp
 subjects:
-- kind: User
-  name: kunde
+  - kind: User
+    name: kunde
 roleRef:
   kind: ClusterRole
-  name: admin 
+  name: admin
   apiGroup: rbac.authorization.k8s.io
-
