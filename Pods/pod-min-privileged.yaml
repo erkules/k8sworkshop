@@ -7,21 +7,30 @@ kind: Pod
 metadata:
   name: pod-min-priv
 spec:
+  hostNetwork: false  # default
+  hostPID:     false  # default
+  hostIPC:     false  # default 
+  hostUsers:   false  # default true # doofe logik aber das aktiviert user-namespaces, muss auch supportet sein
+  shareProcessNamespace: false # default
+  enableServiceLinks: false    # default true
   automountServiceAccountToken: false
   terminationGracePeriodSeconds: 2
+  securityContext:                      # Muss von der CRI unterstützt werden
+    supplementalGroupsPolicy: Strict    # Wenn im Image die "user-id" auch zu gruppen gehört 
+                                        # werden sonst die GID dem ContainerProzess hinzugefügt
   containers:
-  - name:   ping
-    image: cgr.dev/chainguard/wolfi-base
-    securityContext:
-      runAsUser:    1000
-      runAsNonRoot: true            
-      readOnlyRootFilesystem:   true
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop: ["ALL"]
-      seccompProfile:
-        type: RuntimeDefault
-    command:
-    - sleep
-    - "5000"
-
+    - name: ping
+      image: cgr.dev/chainguard/wolfi-base
+      securityContext:
+        runAsUser:    1000
+        runAsGroup:   1000
+        runAsNonRoot: true
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+        seccompProfile:
+          type: RuntimeDefault
+      command:
+        - sleep
+        - "5000"
