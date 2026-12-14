@@ -1,0 +1,30 @@
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  name: mocker
+spec:
+  driver: mock.linsenraum.de
+  nodeName: erkan-md-0-kt5gn-hgwfb
+  pool:
+    name: blabla
+    generation: 1
+    resourceSliceCount: 1
+  #skipNodeOperations:   # v1.37 FeatureGate DRAOptionalNodeOperations
+  #  - "*"
+  devices:
+    - name: gpu-0
+      allowMultipleAllocations: true # Sonst dann das Device nur 1x und nicht Anteilig belegt werden
+      attributes:
+        model:
+          string: H100
+      capacity:
+        memory:
+          value: 80Gi
+    - name: gpu-1
+      allowMultipleAllocations: true # Sonst dann das Device nur 1x und nicht Anteilig belegt werden
+      attributes:
+        model:
+          string: A100
+      capacity:
+        memory:
+          value: 40Gi 

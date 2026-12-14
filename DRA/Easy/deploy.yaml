@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gpu-demo
+  template:
+    metadata:
+      labels:
+        app: gpu-demo
+    spec:
+      # resouceClaims:
+      # name: bla
+      # esourceClaimTemplateName: na # machen wir nicht weil wir es direkt refernzieren s.u.
+      containers:
+        - name: demo
+          image: nginx:alpine
+          resources:
+            limits:
+              deviceclass.resource.kubernetes.io/mocker: 1
