@@ -1,0 +1,43 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: disallow-istio-sidecar-bypass
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        !has(object.metadata.labels) ||
+        !('sidecar.istio.io/inject' in object.metadata.labels) ||
+        object.metadata.labels['sidecar.istio.io/inject'] != 'false'
+      message: >-
+        Disabling Istio sidecar injection or excluding inbound ports from
+        Envoy redirection is not allowed.
+    - expression: >-
+        !has(object.metadata.annotations) ||
+        !('traffic.sidecar.istio.io/excludeInboundPorts' in object.metadata.annotations) ||
+        object.metadata.annotations['traffic.sidecar.istio.io/excludeInboundPorts'] == ''
+      message: >-
+        Disabling Istio sidecar injection or excluding inbound ports from
+        Envoy redirection is not allowed.
+    - expression: >-
+        !has(object.metadata.annotations) ||
+        !('traffic.sidecar.istio.io/excludeOutboundPorts' in object.metadata.annotations) ||
+        object.metadata.annotations['traffic.sidecar.istio.io/excludeOutboundPorts'] == ''
+      message: >-
+        Disabling Istio sidecar injection or excluding inbound ports from
+        Envoy redirection is not allowed.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: disallow-istio-sidecar-bypass
+spec:
+  policyName: disallow-istio-sidecar-bypass
+  validationActions:
+    - Deny
