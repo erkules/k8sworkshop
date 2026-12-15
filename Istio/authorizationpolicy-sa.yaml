@@ -1,9 +1,9 @@
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: sa-is-ok
+  name: sa-default-is-ok
 spec:
   rules:
-  - from:
-    - source:
-        principals: ["cluster.local/ns/circuit/sa/default"] 
+    - from:
+        - source:
+            principals: ["cluster.local/ns/circuit/sa/default"]

@@ -1,3 +1,4 @@
+# Vorbei: der IstioOperator ist deprecated ..
 apiVersion: v1
 kind: Namespace
 metadata:
