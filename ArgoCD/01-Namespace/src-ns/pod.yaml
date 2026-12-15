@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: www
+  namespace: harhar576
+spec:
+  containers:
+  - name: meinserver
+    image: erkules/nginxhostname:v1
+    
+
+
+
+
