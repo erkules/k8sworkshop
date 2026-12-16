@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: podmania
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"] # Schon ein Vorteil
+  generators:
+  - list:
+      elements:
+      - podname: hallo
+        namespace: welt
+      - podname: hallo
+        namespace: geld
+      - podname: jajaja
+        namespace: welt
+  template:
+    metadata:
+      name: '{{.namespace}}-{{.podname}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/erkules/k8sworkshop 
+        targetRevision: HEAD       
+        path: ArgoCD/01-Namespace/src
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.namespace}}'
+      syncPolicy:
+        automated:
+          enabled: true 
+        syncOptions:
+        - CreateNamespace=true
+
+
+

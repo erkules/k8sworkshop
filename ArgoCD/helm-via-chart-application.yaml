@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-chart-direct
+  namespace: argocd 
+  finalizers: 
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/erkules/k8sworkshop
+    targetRevision: HEAD  
+    path: Helm/simple
+  destination:
+    # cluster API URL
+    server: https://kubernetes.default.svc
+    namespace: helm-chart-direct
+  syncPolicy:
+    automated:
+      enabled: true
+    syncOptions:    
+    - CreateNamespace=true  

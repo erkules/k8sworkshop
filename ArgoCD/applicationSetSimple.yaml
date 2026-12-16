@@ -2,9 +2,8 @@ apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
   name: podmania
+  namespace: argocd
 spec:
-  goTemplate: true
-  goTemplateOptions: ["missingkey=error"]
   generators:
   - list:
       elements:
@@ -16,19 +15,21 @@ spec:
         namespace: welt
   template:
     metadata:
-      name: '{{.cluster}}-guestbook'
+      name: '{{namespace}}-{{podname}}'
     spec:
-      project: my-project
+      project: default
       source:
-        repoURL: https://github.com/infra-team/cluster-deployments.git
-        targetRevision: HEAD
-        path: guestbook/{{.cluster}}
+        repoURL: https://github.com/erkules/k8sworkshop 
+        targetRevision: HEAD       
+        path: ArgoCD/01-Namespace/src
       destination:
-        server: '{{.url}}'
         server: https://kubernetes.default.svc
-        namespace: guestbook
-    syncOptions:
-    - CreateNamespace=true
+        namespace: '{{namespace}}'
+      syncPolicy:
+        automated:
+          enabled: true 
+        syncOptions:
+        - CreateNamespace=true
 
 
 

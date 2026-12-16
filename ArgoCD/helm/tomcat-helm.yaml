@@ -17,7 +17,7 @@ spec:
       valueFiles:     
       - $values/ArgoCD/helm/values.yaml 
   - repoURL: https://github.com/erkules/k8sworkshop.git
-    targetRevision: main
+    targetRevision: master
     ref: 'values'
 
   destination:
