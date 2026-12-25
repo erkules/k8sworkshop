@@ -12,7 +12,7 @@ spec:
       - podname: hallo
         namespace: geld
       - podname: jajaja
-        namespace: welt
+        namespace: pfft
   template:
     metadata:
       name: '{{namespace}}-{{podname}}'
