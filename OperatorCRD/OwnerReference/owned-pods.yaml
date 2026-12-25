@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owned-01
+  labels:
+    loesch: dich
+spec:
+  containers:
+    - name: meinserver
+      image: erkules/nginxhostname:v1
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owned-02
+  labels:
+    loesch: dich
+spec:
+  containers:
+    - name: meinserver
+      image: erkules/nginxhostname:v1

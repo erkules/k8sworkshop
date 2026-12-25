@@ -1,11 +1,11 @@
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: durum-list
+  name: durum-bestellen
 rules:
-- apiGroups: ["linsenraum.de/v1"]
+- apiGroups: ["linsenraum.de"]
   resources: ["durums"]
-  verbs: ["list"]
+  verbs: ["*"]
 ---
 kind: RoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
@@ -16,5 +16,5 @@ subjects:
   name: durumsi
 roleRef:
   kind: Role
-  name: durum-list
+  name: durum-bestellen
   apiGroup: rbac.authorization.k8s.io
